@@ -23,6 +23,10 @@ case "$TIER" in
     *) echo "TIER must be FirstLoss, SecondLoss or ThirdLoss" >&2; exit 1 ;;
 esac
 
+# Most to bid per transaction for inclusion, in stroops. The CLI's default of 100
+# is below the going rate on mainnet, so transactions time out.
+INCLUSION_FEE="${INCLUSION_FEE:-10000}"
+
 FROM="$(stellar keys address "$SOURCE")"
 
 # Run stellar, keeping its stderr quiet on success. `--quiet` can't be used:
@@ -51,7 +55,7 @@ view() {
 invoke() {
     local id="$1"; shift
     _stellar contract invoke --send=yes --network "$NETWORK" --source "$SOURCE" \
-        --id "$id" -- "$@"
+        --inclusion-fee "$INCLUSION_FEE" --id "$id" -- "$@"
 }
 
 # Strip JSON quotes from an i128 result ("123" -> 123)

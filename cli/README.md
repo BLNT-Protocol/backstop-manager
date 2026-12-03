@@ -16,6 +16,10 @@ stellar keys add manager --secret-key       # or use an existing identity
 the contract's manager (with enough scope for the operation) or the owner.
 Set `CONFIG=/path/to/other.env` to use a different config file.
 
+If transactions fail with `transaction submission timeout`, raise
+`INCLUSION_FEE` in `config.env` (default 10000 stroops, 0.001 XLM). It is a
+maximum bid: the network charges the going rate, up to that.
+
 ## Usage
 
 ```sh
